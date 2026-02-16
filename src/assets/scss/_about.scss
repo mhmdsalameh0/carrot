@@ -1,0 +1,126 @@
+//
+// about.scss
+//
+@import 'https://fonts.googleapis.com/css?family=Nunito:400,600,700|Roboto&display=swap';
+
+.about-app {
+    .title {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.8px;
+    }
+
+    .text-muted {
+        margin-bottom: 0;
+    }
+
+    .btn {
+        margin-top: 12px;
+    }
+
+
+    .vision-list {
+        margin: 0 0 0.5rem 0;
+        padding-left: 0;
+        list-style: none;
+        counter-reset: vision;
+    }
+
+    .vision-list li {
+        position: relative;
+        display: block;
+        padding-left: 1.5rem;
+        counter-increment: vision;
+        max-height: 120px;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(6px);
+        margin: 0;
+        transition: max-height 0.35s ease, opacity 0.35s ease, transform 0.35s ease, margin 0.35s ease;
+    }
+
+    .vision-list li::before {
+        content: counter(vision) ". ";
+        position: absolute;
+        left: 0;
+        top: 0;
+    }
+
+    .vision-list li.is-visible {
+        max-height: 120px;
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    .vision-list li:not(.is-visible) {
+        max-height: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+
+    .mission-more {
+        display: inline-block;
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(6px);
+        transition: max-height 0.4s ease, opacity 0.35s ease, transform 0.35s ease;
+        will-change: max-height, opacity, transform;
+        font-size: 0;
+        line-height: 0;
+    }
+
+    .mission-more.is-open {
+        max-height: 260px;
+        opacity: 1;
+        transform: translateY(0);
+        font-size: inherit;
+        line-height: inherit;
+    }
+
+}
+
+.about-picture {
+    opacity: 0;
+    animation: aboutPictureEnterLeft 1.4s ease-out forwards;
+    transform-origin: 50% 80%;
+    will-change: transform, opacity;
+}
+
+.about-picture--alt {
+    animation: aboutPictureEnterRight 1.6s ease-out forwards;
+}
+
+@keyframes aboutPictureEnterLeft {
+    0% {
+        opacity: 0;
+        transform: translateX(-70px) translateY(16px) scale(0.92) rotate(-6deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0) scale(1) rotate(0deg);
+    }
+}
+
+@keyframes aboutPictureEnterRight {
+    0% {
+        opacity: 0;
+        transform: translateX(70px) translateY(16px) scale(0.92) rotate(6deg);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateX(0) translateY(0) scale(1) rotate(0deg);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .about-picture,
+    .about-picture--alt {
+        animation: none;
+        opacity: 1;
+        transform: none;
+    }
+}

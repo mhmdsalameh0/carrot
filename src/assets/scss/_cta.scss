@@ -1,0 +1,29 @@
+//
+// cta.scss
+//
+//bg cta
+.bg-cta {
+    padding: 100px 0;
+    .bg-overlay-cta {
+        background-color: rgba(0, 0, 0, 0.45);
+    }
+    .play-btn {
+        img {
+            height: 80px;
+        }
+    }
+}
+//download
+.bg-overlay-download {
+    background-color: rgba(44, 30, 20, 0.72);
+}
+
+.app-download {
+    li {
+        a {
+            img {
+                height: 58px;
+            }
+        }
+    }
+}

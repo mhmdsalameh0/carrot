@@ -1,0 +1,288 @@
+//
+// menu.scss
+//
+.navbar-custom {
+    background-color: transparent;
+    padding: 20px 0;
+    width: 100%;
+    border-radius: 0px;
+    z-index: 999;
+    margin-bottom: 0px;
+    transition: all 0.5s ease-in-out;
+    .navbar-collapse {
+        align-items: center;
+    }
+    .navbar-toggler {
+        color: $white;
+        font-size: 30px;
+        padding: 0px;
+    }
+    .navbar-brand {
+        align-self: flex-start;
+        color: $white !important;
+        text-transform: uppercase;
+        letter-spacing: .5px;
+        font-family: $font-family-base;
+        .l-dark {
+            display: none;
+        }
+        .l-light {
+            display: inline-block;
+        }
+    }
+    .navbar-nav {
+        margin-top: 24px;
+        li {
+            a {
+                color: $white !important;
+                font-size: 14.5px;
+                background-color: transparent !important;
+                margin: 0 8px;
+                letter-spacing: 0.8px;
+                line-height: 24px;
+                font-weight: 600;
+                text-transform: uppercase;
+                transition: all 0.5s;    
+                font-family: $font-family-base;
+                &:hover,
+                &:active{
+                    color: $custom !important;    
+                }
+            }
+            &.active a {
+                color: $custom !important;                
+            }
+        }
+    }
+}
+// Nav Sticky
+.nav-sticky{
+    &.navbar-custom {
+        margin-top: 0px;
+        padding: 12px 0px;
+        background-color: $white;
+        box-shadow: 0 10px 33px rgba(0, 0, 0, .1);
+        color: $dark !important;
+        .navbar-toggler {
+            color: $body-color;
+        }
+        .navbar-nav {            
+            margin-top: 24px;
+            li {
+                a {
+                    color: #2f3545 !important;
+                    &:hover,
+                    &:active {
+                        color: $custom !important;
+                    }
+                }
+                &.active {
+                    a{
+                        color: $custom !important;
+                    }
+                }
+            }
+        }
+        &.sticky-light {
+            background-color: $white;
+        }
+    }  
+    .navbar-brand {
+        color: $dark !important;
+        .l-dark {
+            display: inline-block;
+        }
+        .l-light {
+            display: none;
+        }
+    }
+    .login-button {
+        margin-top: 24px;
+    }
+}
+//login button
+.login-button {
+    color: $white;
+    background-color: $custom;
+    text-transform: uppercase;
+    font-size: 13px;
+    transition: all 0.5s;
+    border-radius: 0px;
+    padding: 10px 30px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.2;
+    border-radius: 8px;
+    margin-top: 24px;
+    letter-spacing: 0.8px;
+    &:hover {
+        color: $white;
+    }
+}
+
+// Theme toggle (dark/light)
+.theme-toggle {
+    width: 40px;
+    height: 40px;
+    margin-top: 24px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    color: $white;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.25s ease;
+    backdrop-filter: blur(6px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+    &:hover {
+        transform: translateY(-1px);
+        background: rgba(255, 255, 255, 0.16);
+        border-color: rgba(255, 255, 255, 0.4);
+    }
+    &:active {
+        transform: translateY(0);
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    }
+    span {
+        font-size: 18px;
+    }
+}
+
+.nav-sticky .theme-toggle {
+    margin-top: 24px;
+    background: #ffffff;
+    color: #2f3545;
+    border-color: rgba(0, 0, 0, 0.15);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+html.theme-dark .nav-sticky .theme-toggle {
+    background: #0e1116;
+    color: #e7eaf0;
+    border-color: rgba(255, 255, 255, 0.2);
+}
+@media (max-width: 1023px) {
+    .navbar-custom .nav-social {
+        display: none;
+    }
+}
+@media (max-height: 480px) {
+    .navbar-nav {
+        max-height: 200px;
+        overflow-y: auto;
+    }
+}
+@media (min-width: 200px) and (max-width: 768px) {
+    .navbar-custom {
+        background-color: $white;
+        padding: 10px 0px !important;
+        box-shadow: 0 10px 33px rgba(0, 0, 0, .1);
+        position: relative;
+        .container {
+            position: relative;
+        }
+        .navbar-toggler {
+            color: #2f3545;
+        }
+        .navbar-collapse {
+            background-color: $white;
+            border-radius: 12px;
+            margin-top: 24px;
+            border: 1px solid rgba(0, 0, 0, 0.08);
+            position: absolute;
+            top: 100%;
+            left: 2px;
+            right: 2px;
+            width: auto;
+            z-index: 1000;
+            display: block !important;
+            padding: 0 10px;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.12);
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(-10px);
+            transition: max-height 0.35s ease, opacity 0.25s ease, transform 0.3s ease, padding 0.3s ease, visibility 0s linear 0.35s;
+        }
+        .navbar-collapse.show {
+            max-height: 520px;
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0);
+            padding: 14px 10px 10px;
+            transition: max-height 0.35s ease, opacity 0.25s ease, transform 0.3s ease, padding 0.3s ease;
+        }
+        .navbar-nav {
+            margin-top: 8px;
+            li {
+                a {
+                    color: #2f3545 !important;
+                    &:hover,
+                    &:active {
+                        color: $custom !important;
+                    }
+                }
+                &.active a {
+                    color: $custom !important;
+                }
+            }
+        }
+    }
+    .navbar-brand {
+        .l-dark {
+            display: inline-block;
+        }
+        .l-light {
+            display: none;
+        }
+    }
+    .navbar-custom .container {
+        width: 96%;
+    }
+    .login-button {
+        margin-left: 5px !important;
+    }
+    .theme-toggle {
+        background: #ffffff;
+        color: #2f3545;
+        border-color: rgba(0, 0, 0, 0.15);
+        margin-left: 0 !important;
+    }
+
+    html.theme-dark {
+        .navbar-custom {
+            background-color: #0e1116;
+            .navbar-toggler {
+                color: #ffffff;
+            }
+            .navbar-collapse {
+                background-color: #0e1116;
+                border-color: rgba(255, 255, 255, 0.12);
+            }
+            .navbar-nav {
+                li {
+                    a {
+                        color: #ffffff !important;
+                        &:hover,
+                        &:active {
+                            color: $custom !important;
+                        }
+                    }
+                    &.active a {
+                        color: $custom !important;
+                    }
+                }
+            }
+        }
+        .theme-toggle {
+            background: #0e1116;
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.2);
+        }
+    }
+}
